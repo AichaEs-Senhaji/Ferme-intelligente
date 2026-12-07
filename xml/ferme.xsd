@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="rapportFerme">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="noeud" type="NoeudType"/>
+        <xs:element name="capteurs" type="CapteursType"/>
+        <xs:element name="actionneurs" type="ActionneursType"/>
+        <xs:element name="alertes" minOccurs="0">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="alerte" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="horodatage" type="xs:dateTime" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="NoeudType">
+    <xs:sequence>
+      <xs:element name="deviceId" type="xs:string"/>
+      <xs:element name="zone" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CapteursType">
+    <xs:sequence>
+      <xs:element name="humiditeSol">
+        <xs:simpleType>
+          <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+            <xs:maxInclusive value="100"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+      <xs:element name="luminosite">
+        <xs:simpleType>
+          <xs:restriction base="xs:decimal">
+            <xs:minInclusive value="0"/>
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ActionneursType">
+    <xs:sequence>
+      <xs:element name="irrigationActive" type="xs:boolean"/>
+      <xs:element name="eclairageActif" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

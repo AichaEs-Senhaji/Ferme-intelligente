@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rapportFerme horodatage="2026-11-30T18:13:00Z">
+  <noeud>
+    <deviceId>NODE-01</deviceId>
+    <zone>ZONE-1</zone>
+  </noeud>
+  <capteurs>
+    <humiditeSol>25</humiditeSol>
+    <luminosite>120</luminosite>
+  </capteurs>
+  <actionneurs>
+    <irrigationActive>true</irrigationActive>
+    <eclairageActif>true</eclairageActif>
+  </actionneurs>
+  <alertes>
+    <alerte>IRRIGATION_ACTIVEE</alerte>
+    <alerte>ECLAIRAGE_ACTIVE</alerte>
+  </alertes>
+</rapportFerme>

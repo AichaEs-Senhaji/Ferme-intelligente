@@ -1,0 +1,54 @@
+<div class="auth-wrapper">
+  <form class="auth-card" (ngSubmit)="onSubmit()">
+    <h1>Créer un compte</h1>
+    <p class="subtitle">Inscription opérateur — Ferme Intelligente</p>
+
+    <div class="field">
+      <label for="nom">Nom complet</label>
+      <input
+        id="nom"
+        type="text"
+        name="nom"
+        [(ngModel)]="nom"
+        placeholder="Ex. Opérateur Zone Nord"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="operateur@ferme.ma"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Minimum 6 caractères"
+        required
+      />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Inscription...' : 'S’inscrire' }}
+    </button>
+
+    <p class="switch-link">
+      Déjà un compte ? <a routerLink="/login">Se connecter</a>
+    </p>
+  </form>
+</div>

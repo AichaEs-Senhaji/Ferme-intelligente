@@ -1,0 +1,240 @@
+<div class="smart-farm-page">
+  <header class="top-banner">
+    <div class="banner-inner">
+      <div class="brand-block">
+        <div class="brand-title-row">
+          <span class="brand-icon" aria-hidden="true">🌱</span>
+          <h1>Ferme Intelligente</h1>
+        </div>
+        <p class="brand-subtitle">Tableau de bord intelligent de gestion agricole</p>
+      </div>
+
+      <div class="banner-actions">
+        <span class="node-badge">Nœud : NODE-01</span>
+        <button type="button" class="btn-logout" (click)="logout()">
+          ↪ Déconnexion
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="overview-section">
+      <div class="overview-header">
+        <div>
+          <h2>Vue d'ensemble</h2>
+          <p class="section-subtitle">Surveillance et suivi de votre exploitation agricole</p>
+        </div>
+        <span class="live-pill">
+          <span class="live-dot"></span>
+          Données en direct
+        </span>
+      </div>
+
+      <div class="info-banner">
+        Données reçues du système embarqué et analysées par le serveur.
+      </div>
+    </section>
+
+    <!-- Affichage des 4 capteurs -->
+    <section class="section-block">
+      <h3 class="section-heading">
+        <span class="heading-icon">📊</span>
+        Surveillance des capteurs
+      </h3>
+
+      <div class="sensors-grid">
+        <article class="sensor-card border-temp">
+          <div class="sensor-icon temp-color">🌡️</div>
+          <div class="sensor-label">Température</div>
+          <div class="sensor-value">{{ temperature }} °C</div>
+          <div class="sensor-caption">Température ambiante</div>
+        </article>
+
+        <article class="sensor-card border-humidity">
+          <div class="sensor-icon humidity-color">💧</div>
+          <div class="sensor-label">Humidité du sol</div>
+          <div class="sensor-value">{{ humidite }} %</div>
+          <div class="sensor-caption">Taux d'humidité</div>
+        </article>
+
+        <article class="sensor-card border-light">
+          <div class="sensor-icon light-color">☀️</div>
+          <div class="sensor-label">Luminosité</div>
+          <div class="sensor-value">{{ luminosite }} lux</div>
+          <div class="sensor-caption">Intensité lumineuse</div>
+        </article>
+
+        <article class="sensor-card border-sound">
+          <div class="sensor-icon sound-color">🔊</div>
+          <div class="sensor-label">Niveau sonore</div>
+          <div class="sensor-value">{{ niveauSonore }} dB</div>
+          <div class="sensor-caption">Environnement sonore</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- État des équipements -->
+    <section class="section-block">
+      <h3 class="section-heading">
+        <span class="heading-icon">⚙️</span>
+        État des équipements
+      </h3>
+
+      <div class="equipment-grid">
+        <div class="equipment-card">
+          <div class="eq-icon-box eq-blue">💧</div>
+          <div class="eq-info">
+            <div class="eq-name">Irrigation</div>
+            <div class="eq-status" [class.is-active]="irrigationActif">
+              {{ irrigationActif ? 'ACTIVÉE' : 'ARRÊTÉE' }}
+            </div>
+          </div>
+          <button type="button" class="btn-mini" (click)="toggleIrrigation()">
+            {{ irrigationActif ? 'Couper' : 'Activer' }}
+          </button>
+        </div>
+
+        <div class="equipment-card">
+          <div class="eq-icon-box eq-amber">💡</div>
+          <div class="eq-info">
+            <div class="eq-name">Éclairage</div>
+            <div class="eq-status" [class.is-active]="eclairageActif">
+              {{ eclairageActif ? 'ALLUMÉ' : 'ÉTEINT' }}
+            </div>
+          </div>
+          <button type="button" class="btn-mini" (click)="toggleEclairage()">
+            {{ eclairageActif ? 'Éteindre' : 'Allumer' }}
+          </button>
+        </div>
+
+        <div class="equipment-card">
+          <div class="eq-icon-box eq-cyan">🌀</div>
+          <div class="eq-info">
+            <div class="eq-name">Ventilation</div>
+            <div class="eq-status" [class.is-active]="ventilationActif">
+              {{ ventilationActif ? 'ACTIVÉE' : 'ARRÊTÉE' }}
+            </div>
+          </div>
+          <button type="button" class="btn-mini" (click)="toggleVentilation()">
+            {{ ventilationActif ? 'Couper' : 'Activer' }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alertes intelligentes -->
+    <section class="section-block">
+      <h3 class="section-heading">
+        <span class="heading-icon">🚨</span>
+        Alertes intelligentes
+      </h3>
+
+      <div class="alerts-grid">
+        <div class="alert-tile" *ngFor="let alerte of alertes">
+          <div class="alert-tile-title">
+            <span>{{ alerte.icone || '📌' }}</span>
+            <span>{{ alerte.titre }}</span>
+          </div>
+          <div class="alert-badge" [class.alert-warn]="alerte.niveau === 'warn'">
+            ✓ {{ alerte.message }}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulaire nouvelle mesure avec Zone, Température, Humidité, Luminosité et Son -->
+    <section class="section-block">
+      <div class="surface-card">
+        <h3 class="card-title">Nouvelle mesure capteurs</h3>
+        <form class="measure-form" (ngSubmit)="envoyerMesure()">
+          <div class="form-field">
+            <label>Zone</label>
+            <input type="text" [(ngModel)]="formMesure.zone" name="zone" />
+          </div>
+          <div class="form-field">
+            <label>Température (°C)</label>
+            <input type="number" step="0.1" [(ngModel)]="formMesure.temperature" name="temperature" />
+          </div>
+          <div class="form-field">
+            <label>Humidité sol (%)</label>
+            <input type="number" [(ngModel)]="formMesure.humidite" name="humidite" />
+          </div>
+          <div class="form-field">
+            <label>Luminosité (lux)</label>
+            <input type="number" [(ngModel)]="formMesure.luminosite" name="luminosite" />
+          </div>
+          <div class="form-field">
+            <label>Son (dB)</label>
+            <input type="number" step="0.1" [(ngModel)]="formMesure.son" name="son" />
+          </div>
+          <div class="form-field form-submit">
+            <button type="submit" class="btn-primary-blue">Envoyer la mesure</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Fichiers XML / XSD -->
+    <section class="section-block">
+      <h3 class="section-heading">
+        <span class="heading-icon">📄</span>
+        Gestion des fichiers XML / XSD
+      </h3>
+
+      <div class="surface-card">
+        <h4 class="subcard-step">1. Télécharger les fichiers</h4>
+        <p class="subcard-desc">
+          Télécharge un exemple XML ou le schéma XSD utilisé par le backend pour vérifier les documents.
+        </p>
+        <div class="btn-row">
+          <button type="button" class="btn-primary-blue" (click)="telechargerXml()">
+            ↓ Télécharger exemple XML
+          </button>
+          <button type="button" class="btn-secondary-slate" (click)="telechargerXsd()">
+            ↓ Télécharger schéma XSD
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Historique des mesures -->
+    <section class="section-block">
+      <div class="table-section-header">
+        <h3 class="section-heading">
+          <span class="heading-icon">📋</span>
+          Historique des mesures
+        </h3>
+        <span class="table-meta">{{ historique.length }} mesures enregistrées</span>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="measures-table">
+          <thead>
+            <tr>
+              <th>Date et heure</th>
+              <th>Zone</th>
+              <th>Température</th>
+              <th>Humidité du sol</th>
+              <th>Luminosité</th>
+              <th>Son</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let ligne of historique">
+              <td>{{ ligne.date }}</td>
+              <td>{{ ligne.zone || 'ZONE-1' }}</td>
+              <td>{{ ligne.temperature }} °C</td>
+              <td>{{ ligne.humidite }} %</td>
+              <td>{{ ligne.luminosite }} lux</td>
+              <td>{{ ligne.son }} dB</td>
+            </tr>
+            <tr *ngIf="historique.length === 0">
+              <td colspan="6">Aucune mesure enregistrée pour le moment.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,42 @@
+<div class="auth-wrapper">
+  <form class="auth-card" (ngSubmit)="onSubmit()">
+    <h1>Ferme Intelligente</h1>
+    <p class="subtitle">Connexion à l'espace de supervision</p>
+
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="admin@ferme.ma"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="••••••••"
+        required
+      />
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
+
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Connexion...' : 'Se connecter' }}
+    </button>
+
+    <p class="switch-link">
+      Pas encore de compte ? <a routerLink="/register">Créer un compte</a>
+    </p>
+  </form>
+</div>
