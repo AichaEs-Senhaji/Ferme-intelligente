@@ -1,4 +1,11 @@
 package org.example.fermeintelegente.exception;
 
-public class ApiError {
+import java.time.Instant;
+
+public record ApiError(
+        int status,
+        String error,
+        String message,
+        Instant timestamp
+) {
 }

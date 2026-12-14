@@ -1,71 +1,38 @@
 package org.example.fermeintelegente.model;
 
-public class MesureCapteur {
-
+public class Mesure {
     private String id;
-    private String capteurId;
-    private double humidite;
-    private double luminosite;
+    private String noeudId;
+    private String zone;
     private Double temperature;
-    private long timestamp;
+    private Double humiditeSol;
+    private Double luminosite;
+    private Double son;
+    private Long timestamp;
 
-    public MesureCapteur() {
-    }
+    public Mesure() {}
 
-    public MesureCapteur(String id, String capteurId, double humidite, double luminosite, Double temperature, long timestamp) {
-        this.id = id;
-        this.capteurId = capteurId;
-        this.humidite = humidite;
-        this.luminosite = luminosite;
-        this.temperature = temperature;
-        this.timestamp = timestamp;
-    }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
-    public String getId() {
-        return id;
-    }
+    public String getNoeudId() { return noeudId; }
+    public void setNoeudId(String noeudId) { this.noeudId = noeudId; }
 
-    public void setId(String id) {
-        this.id = id;
-    }
+    public String getZone() { return zone; }
+    public void setZone(String zone) { this.zone = zone; }
 
-    public String getCapteurId() {
-        return capteurId;
-    }
+    public Double getTemperature() { return temperature; }
+    public void setTemperature(Double temperature) { this.temperature = temperature; }
 
-    public void setCapteurId(String capteurId) {
-        this.capteurId = capteurId;
-    }
+    public Double getHumiditeSol() { return humiditeSol; }
+    public void setHumiditeSol(Double humiditeSol) { this.humiditeSol = humiditeSol; }
 
-    public double getHumidite() {
-        return humidite;
-    }
+    public Double getLuminosite() { return luminosite; }
+    public void setLuminosite(Double luminosite) { this.luminosite = luminosite; }
 
-    public void setHumidite(double humidite) {
-        this.humidite = humidite;
-    }
+    public Double getSon() { return son; }
+    public void setSon(Double son) { this.son = son; }
 
-    public double getLuminosite() {
-        return luminosite;
-    }
-
-    public void setLuminosite(double luminosite) {
-        this.luminosite = luminosite;
-    }
-
-    public Double getTemperature() {
-        return temperature;
-    }
-
-    public void setTemperature(Double temperature) {
-        this.temperature = temperature;
-    }
-
-    public long getTimestamp() {
-        return timestamp;
-    }
-
-    public void setTimestamp(long timestamp) {
-        this.timestamp = timestamp;
-    }
+    public Long getTimestamp() { return timestamp; }
+    public void setTimestamp(Long timestamp) { this.timestamp = timestamp; }
 }
